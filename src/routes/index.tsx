@@ -1,23 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Heart, Sparkles, Sun } from "lucide-react";
+import { products, categories } from "@/data/products";
+import { ContactLink, ProductCard, pageHead } from "@/features/shop/components";
+export const Route = createFileRoute("/")({ component: Index, head: () => pageHead("Seu look de verão tá aqui") });
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <div className="home-content"><section className="hero"><div className="hero-copy"><span className="eyebrow"><span /> COLEÇÃO VERÃO</span><h1>SEU LOOK<br />DE VERÃO<br /><span>TÁ AQUI<svg viewBox="0 0 300 18" aria-hidden="true"><path d="M3 12 Q145 -5 294 10" /></svg></span><Sparkles className="title-sparkle" /></h1><p>Mais cor, mais leveza, mais você.<br />Encontre o look que combina com seu verão.</p><Link to="/catalogo" className="button primary">Ver coleção <ArrowRight size={20} /></Link><span className="real-bodies"><Heart size={17} fill="currentColor" /> Peças testadas em corpos reais</span></div><div className="hero-art" role="img" aria-label="Espaço colorido para foto real da coleção de verão"><div className="hero-blob" /><Sun className="hero-sun" size={76} strokeWidth={1.4} /><span className="hero-note">ALÔ,<br /><strong>VERÃO!</strong><Sparkles size={17} /></span><div className="hero-editorial"><span className="editorial-small">DONNA BOUTIQUE</span><span className="editorial-flower">✳</span><span className="editorial-title">VISTA<br />SEU<br /><i>sol.</i></span><span className="editorial-footer">COR • LEVEZA • VOCÊ</span></div><span className="hero-photo-note">Um espaço para os nossos looks reais ♡</span><span className="hero-star">✧</span></div></section><section className="category-section"><div className="section-heading"><div><span className="eyebrow">UM LOOK PARA CADA MOMENTO</span><h2>Compre por categoria<span className="heading-underline" /></h2></div><span className="squiggle" aria-hidden="true">〰</span></div><div className="category-grid">{categories.map((category, index) => <Link key={category} to="/catalogo" search={{ categoria: category }} className={`category-card tone-${["pink", "yellow", "blue"][index]}`}><span className="category-number">0{index + 1}</span><span className="category-flower" aria-hidden="true">{["✿", "✳", "✧"][index]}</span><div><h3>{category}</h3><span>Encontre o seu <ArrowRight size={16} /></span></div><span className="category-round-arrow"><ArrowRight size={22} /></span></Link>)}</div></section><section className="new-section"><div className="section-heading"><div><span className="eyebrow">PRA SE APAIXONAR</span><h2>Novidades <Sparkles className="inline-sparkle" size={25} /></h2></div><Link to="/catalogo" className="text-link">Ver todas <ArrowRight size={18} /></Link></div><div className="product-grid">{products.slice(0, 4).map(product => <ProductCard key={product.id} product={product} />)}</div></section><section className="contact-strip"><div><Heart size={28} /><div><h2>Gostou? A gente te ajuda a escolher.</h2><p>Seu pedido começa aqui e a conversa continua no WhatsApp.</p></div></div><ContactLink /></section></div>;
 }

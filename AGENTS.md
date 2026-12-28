@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the storefront client-only with no account, payment or server persistence; the requested catalog uses browser storage for bag and favorites.
+- Centralize editable inventory in src/data/products.ts and store contact configuration in src/config/store.ts to keep owner updates straightforward.
+- Keep shared shopping logic and context in src/features/shop and file-based pages in src/routes to preserve TanStack routing.
