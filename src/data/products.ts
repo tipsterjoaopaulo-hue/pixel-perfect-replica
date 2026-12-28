@@ -12,24 +12,27 @@ const branco = { name: "Branco", hex: "#FFFFFF" };
 const vermelho = { name: "Vermelho", hex: "#E74545" };
 const bebe = { name: "Rosa bebê", hex: "#F6B6CF" };
 const verde = { name: "Verde", hex: "#48A978" };
-// DADOS DE EXEMPLO: confirme nomes, cores e descrições antes de publicar.
+const verdeAgua = { name: "Verde-água", hex: "#8FE3C0" };
+const marrom = { name: "Marrom", hex: "#7A4A2B" };
+const floral = { name: "Floral", hex: "#F28BB4" };
+// Catálogo inicial montado a partir dos posts do Instagram @donnaboutiqueav.
+// Fotos reais dos posts em public/produtos/. Confirme com a loja quais peças
+// seguem disponíveis antes de divulgar o site como loja oficial.
 // price: null = "Preço no WhatsApp". Preencha em reais (ex.: 129.90) somente com preço real.
-// images: [] = espaço ilustrativo. Insira URLs das fotos reais: images: ["/foto.jpg", "https://..."]
 // sizes: [] = tamanho a confirmar. Informe somente tamanhos reais, como ["34", "36", "38"].
 // isNew controla o adesivo NOVO, sem alegações sobre estoque ou popularidade.
 export const products: Product[] = [
-  { id: "conjunto-vibe", name: "Conjunto Vibe", category: "Conjuntos", description: "Um conjunto para entrar no clima do verão. Escolha sua cor e monte seu look.", colors: [rosa, amarelo, azul], sizes: [], images: [], price: null, tone: "pink", isNew: true },
-  { id: "macaquinho-fresh", name: "Macaquinho Fresh", category: "Macaquinhos", description: "Uma peça só, muitas possibilidades para o seu look de verão.", colors: [azul, rosa, branco], sizes: [], images: [], price: null, tone: "blue", isNew: true },
-  { id: "vestido-amarracao", name: "Vestido Amarração", category: "Vestidos", description: "O detalhe da amarração dá um toque especial ao seu look.", colors: [amarelo, rosa, verde], sizes: [], images: [], price: null, tone: "yellow", isNew: true },
-  { id: "conjunto-chifon", name: "Conjunto Chifon", category: "Conjuntos", description: "Amarelo manteiga para deixar seu verão ainda mais colorido.", colors: [amarelo], sizes: [], images: [], price: null, tone: "blue", isNew: true },
-  { id: "conjunto-lancamento", name: "Conjunto Lançamento", category: "Conjuntos", description: "Escolha entre vermelho, branco e rosa bebê para compor seu look.", colors: [vermelho, branco, bebe], sizes: [], images: [], price: null, tone: "pink", isNew: false },
-  { id: "macaquinho-2-em-1", name: "Macaquinho 2 em 1", category: "Macaquinhos", description: "Descubra os detalhes desta peça com a Donna pelo WhatsApp.", colors: [rosa, azul], sizes: [], images: [], price: null, tone: "yellow", isNew: false },
-  { id: "vestido-decote-v", name: "Vestido Decote em V", category: "Vestidos", description: "Um decote em V para compor seu look do seu jeito.", colors: [azul, rosa], sizes: [], images: [], price: null, tone: "blue", isNew: false },
-  { id: "vestido-verde-classico", name: "Vestido Verde Clássico", category: "Vestidos", description: "Verde para levar um pouco do clima tropical com você.", colors: [verde], sizes: [], images: [], price: null, tone: "yellow", isNew: false },
-  // Os quatro nomes abaixo são sugestões de exemplo, não produtos confirmados da loja.
-  { id: "conjunto-sol", name: "Conjunto Sol", category: "Conjuntos", description: "Uma sugestão de look para a coleção de verão.", colors: [amarelo, branco], sizes: [], images: [], price: null, tone: "yellow", isNew: false },
-  { id: "macaquinho-brisa", name: "Macaquinho Brisa", category: "Macaquinhos", description: "Uma sugestão de peça para os seus dias de verão.", colors: [azul, bebe], sizes: [], images: [], price: null, tone: "blue", isNew: false },
-  { id: "vestido-tropical", name: "Vestido Tropical", category: "Vestidos", description: "Uma sugestão colorida para compor a coleção.", colors: [rosa, verde], sizes: [], images: [], price: null, tone: "pink", isNew: false },
-  { id: "macaquinho-alegria", name: "Macaquinho Alegria", category: "Macaquinhos", description: "Uma sugestão para quem gosta de cor no look.", colors: [amarelo, rosa], sizes: [], images: [], price: null, tone: "pink", isNew: false },
+  { id: "conjunto-vibe", name: "Conjunto Vibe", category: "Conjuntos", description: "Look versátil, com muitas possibilidades de uso e conforto para aproveitar os dias de verão.", colors: [rosa, amarelo, azul], sizes: [], images: ["/produtos/conjunto-vibe.svg"], price: null, tone: "pink", isNew: true },
+  { id: "conjunto-amarelo-manteiga", name: "Conjunto Amarelo Manteiga", category: "Conjuntos", description: "Amarelo manteiga, uma das cores queridinhas do verão, em um conjunto lindo e versátil.", colors: [amarelo], sizes: ["34", "36", "38"], images: ["/produtos/conjunto-amarelo-manteiga.svg"], price: null, tone: "yellow", isNew: true },
+  { id: "conjunto-chifon", name: "Conjunto Chifon", category: "Conjuntos", description: "Conjunto chifon em amarelo manteiga, perfeito nos detalhes, cores e ângulos.", colors: [amarelo], sizes: [], images: ["/produtos/conjunto-chifon.svg"], price: null, tone: "yellow", isNew: true },
+  { id: "conjunto-lancamento", name: "Conjunto Lançamento", category: "Conjuntos", description: "O conjunto lançamento da Donna, disponível no vermelho, branco e rosa bebê.", colors: [vermelho, branco, bebe], sizes: [], images: ["/produtos/conjunto-lancamento.svg"], price: null, tone: "pink", isNew: true },
+  { id: "conjunto-short-saia", name: "Conjunto Short-Saia", category: "Conjuntos", description: "Short-saia com blusa de espartilho para regulagem: fresh, leve e com cara de verão.", colors: [rosa], sizes: [], images: ["/produtos/conjunto-short-saia.svg"], price: null, tone: "pink", isNew: false },
+  { id: "conjunto-recortes", name: "Conjunto Recortes", category: "Conjuntos", description: "Look rico em recortes e detalhes, com conforto e estilo em uma cor linda.", colors: [azul], sizes: [], images: ["/produtos/conjunto-recortes.svg"], price: null, tone: "blue", isNew: false },
+  { id: "macaquinho-charme", name: "Macaquinho Charme", category: "Macaquinhos", description: "Um macaquinho puro charme: leve, confortável e perfeito para qualquer ocasião.", colors: [rosa], sizes: [], images: ["/produtos/macaquinho-charme.svg"], price: null, tone: "pink", isNew: true },
+  { id: "macaquinho-2-em-1", name: "Macaquinho 2 em 1", category: "Macaquinhos", description: "O macaquinho 2 em 1 da Donna: uma peça só e você está pronta.", colors: [branco], sizes: [], images: ["/produtos/macaquinho-2-em-1.svg"], price: null, tone: "blue", isNew: false },
+  { id: "macaquinho-verao", name: "Macaquinho Verão", category: "Macaquinhos", description: "Aquela peça que você veste e está pronta: fresh, estilosa e confortável.", colors: [verdeAgua], sizes: [], images: ["/produtos/macaquinho-verao.svg"], price: null, tone: "blue", isNew: false },
+  { id: "vestido-amarracao", name: "Vestido Amarração", category: "Vestidos", description: "Vestido com duas opções de amarração, nas cores mais amadas do momento.", colors: [azul, marrom, rosa], sizes: [], images: ["/produtos/vestido-amarracao.svg"], price: null, tone: "pink", isNew: false },
+  { id: "vestido-longo-floral", name: "Vestido Longo Floral", category: "Vestidos", description: "Vestido longo com decote em V, elástico nas costas, alça regulável e drapeado na frente.", colors: [floral], sizes: [], images: ["/produtos/vestido-longo-floral.svg"], price: null, tone: "yellow", isNew: false },
+  { id: "vestido-verde-classico", name: "Vestido Verde Clássico", category: "Vestidos", description: "O modelo clássico agora na cor verde: um espetáculo para os seus eventos.", colors: [verde], sizes: [], images: ["/produtos/vestido-verde-classico.svg"], price: null, tone: "blue", isNew: false },
 ];
 export const categories: Category[] = ["Conjuntos", "Macaquinhos", "Vestidos"];
