@@ -1,8 +1,113 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Heart, Sparkles, Sun } from "lucide-react";
-import { products, categories } from "@/data/products";
+import { ArrowRight } from "lucide-react";
+import { products } from "@/data/products";
 import { ContactLink, ProductCard, pageHead } from "@/features/shop/components";
-export const Route = createFileRoute("/")({ component: Index, head: () => pageHead("Seu look de verão tá aqui") });
+
+export const Route = createFileRoute("/")({
+  component: Index,
+  head: () => pageHead("Seu look de verão tá aqui"),
+});
+
+const categoryCards = [
+  { name: "Conjuntos", image: "/produtos/conjunto-vibe.svg", alt: "Modelo vestindo o Conjunto Vibe rosa" },
+  { name: "Macaquinhos", image: "/produtos/macaquinho-charme.svg", alt: "Modelo vestindo o Macaquinho Charme rosa" },
+  { name: "Vestidos", image: "/produtos/vestido-verde-classico.svg", alt: "Modelo vestindo o Vestido Verde Clássico" },
+] as const;
+
 function Index() {
-  return <div className="home-content"><section className="hero"><div className="hero-copy"><span className="eyebrow"><span /> COLEÇÃO VERÃO</span><h1>SEU LOOK<br />DE VERÃO<br /><span>TÁ AQUI<svg viewBox="0 0 300 18" aria-hidden="true"><path d="M3 12 Q145 -5 294 10" /></svg></span><Sparkles className="title-sparkle" /></h1><p>Mais cor, mais leveza, mais você.<br />Encontre o look que combina com seu verão.</p><Link to="/catalogo" className="button primary">Ver coleção <ArrowRight size={20} /></Link><span className="real-bodies"><Heart size={17} fill="currentColor" /> Peças testadas em corpos reais</span></div><div className="hero-art"><div className="hero-blob" /><Sun className="hero-sun" size={76} strokeWidth={1.4} /><span className="hero-note">ALÔ,<br /><strong>VERÃO!</strong><Sparkles size={17} /></span><div className="hero-editorial"><img src="/produtos/conjunto-amarelo-manteiga.svg" alt="Modelo vestindo o Conjunto Amarelo Manteiga da Donna Boutique" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%" }} /></div><span className="hero-photo-note">Looks reais da Donna ♡</span><span className="hero-star">✧</span></div></section><section className="category-section"><div className="section-heading"><div><span className="eyebrow">UM LOOK PARA CADA MOMENTO</span><h2>Compre por categoria<span className="heading-underline" /></h2></div><span className="squiggle" aria-hidden="true">〰</span></div><div className="category-grid">{categories.map((category, index) => <Link key={category} to="/catalogo" search={{ categoria: category }} className={`category-card tone-${["pink", "yellow", "blue"][index]}`}><span className="category-number">0{index + 1}</span><span className="category-flower" aria-hidden="true">{["✿", "✳", "✧"][index]}</span><div><h3>{category}</h3><span>Encontre o seu <ArrowRight size={16} /></span></div><span className="category-round-arrow"><ArrowRight size={22} /></span></Link>)}</div></section><section className="new-section"><div className="section-heading"><div><span className="eyebrow">PRA SE APAIXONAR</span><h2>Novidades <Sparkles className="inline-sparkle" size={25} /></h2></div><Link to="/catalogo" className="text-link">Ver todas <ArrowRight size={18} /></Link></div><div className="product-grid">{products.slice(0, 4).map(product => <ProductCard key={product.id} product={product} />)}</div></section><section className="contact-strip"><div><Heart size={28} /><div><h2>Gostou? A gente te ajuda a escolher.</h2><p>Seu pedido começa aqui e a conversa continua no WhatsApp.</p></div></div><ContactLink /></section></div>;
+  return (
+    <div className="home-content">
+      <section className="hero">
+        <div className="hero-copy">
+          <span className="eyebrow">Coleção de verão · Fortaleza-CE</span>
+          <h1>
+            Seu look de verão <span>tá aqui.</span>
+          </h1>
+          <p>
+            Conjuntos, macaquinhos e vestidos testados em corpos reais.
+            Escolha a peça, a cor e o tamanho — e finalize no WhatsApp.
+          </p>
+          <div className="hero-actions">
+            <Link to="/catalogo" className="button primary">
+              Ver coleção <ArrowRight size={18} />
+            </Link>
+            <span className="hero-note">Preço e disponibilidade confirmados na conversa</span>
+          </div>
+        </div>
+        <div className="hero-media">
+          <img
+            src="/produtos/conjunto-amarelo-manteiga.svg"
+            alt="Modelo vestindo o Conjunto Amarelo Manteiga da Donna Boutique"
+          />
+          <Link
+            to="/peca/$id"
+            params={{ id: "conjunto-amarelo-manteiga" }}
+            className="hero-caption"
+          >
+            <strong>Conjunto Amarelo Manteiga</strong>
+            <span>Tamanhos 34 ao 38 · ver peça</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="category-section">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">Categorias</span>
+            <h2>Compre por categoria</h2>
+          </div>
+          <Link to="/catalogo" className="text-link">
+            Ver tudo <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div className="category-grid">
+          {categoryCards.map((category) => (
+            <Link
+              key={category.name}
+              to="/catalogo"
+              search={{ categoria: category.name }}
+              className="category-card"
+              aria-label={`Ver ${category.name}`}
+            >
+              <img src={category.image} alt={category.alt} loading="lazy" />
+              <span className="category-label-bar">
+                <h3>{category.name}</h3>
+                <span>
+                  Explorar <ArrowRight size={15} />
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="new-section">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">Chegaram agora</span>
+            <h2>Novidades</h2>
+          </div>
+          <Link to="/catalogo" className="text-link">
+            Ver todas <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div className="product-grid">
+          {products.slice(0, 4).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      <section className="contact-strip">
+        <div>
+          <h2>Não achou seu tamanho ou sua cor?</h2>
+          <p>
+            Chama a loja no WhatsApp que a gente confirma o que tem disponível
+            e te ajuda a escolher.
+          </p>
+        </div>
+        <ContactLink />
+      </section>
+    </div>
+  );
 }
